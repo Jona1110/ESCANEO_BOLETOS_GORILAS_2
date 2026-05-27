@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Activación de Boletos Físicos | Gorilas FC</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="main-wrapper">
+        
+        <!-- PASO 1: ESCANEO DEL BOLETO FÍSICO -->
+        <div id="scanner-container" class="glass-card">
+            <img src="Gorilas.png" alt="Gorilas FC" class="logo-hero">
+            <h2>ACTIVA TU BOLETO</h2>
+            <p>Para comenzar, escanea el código QR impreso en tu boleto físico usando la cámara de tu celular.</p>
+            
+            <div class="scanner-section">
+                <div id="reader"></div>
+            </div>
+        </div>
+
+        <!-- PASO 2: FORMULARIO DE REGISTRO (Oculto por defecto hasta que escanee) -->
+        <div id="form-container" class="glass-card" style="display: none;">
+            <img src="Gorilas.png" alt="Gorilas FC" class="logo-hero">
+            <h2>DATOS DEL ASISTENTE</h2>
+            
+            <div class="ticket-status-badge">
+                BOLETO DETECTADO: <span id="display-token">#0000</span>
+            </div>
+
+            <p>Vincula tu nombre para asegurar tu acceso digital y ingresar automáticamente a la rifa del medio tiempo.</p>
+            
+            <div class="input-group">
+                <label for="nombreCliente">Nombre Completo</label>
+                <input type="text" id="nombreCliente" placeholder="Ej. Juan Pérez" required>
+            </div>
+
+            <div class="input-group">
+                <label for="telCliente">WhatsApp / Teléfono</label>
+                <input type="tel" id="telCliente" placeholder="Ej. 33 1234 5678" required>
+            </div>
+
+            <div class="input-group">
+                <label for="correoCliente">Correo Electrónico (Opcional)</label>
+                <input type="email" id="correoCliente" placeholder="ejemplo@correo.com">
+            </div>
+
+            <button onclick="registrarNombreEnBoleto()" class="btn-primary" id="btn-activar">
+                VINCULAR MI NOMBRE
+            </button>
+        </div>
+
+        <!-- PASO 3: PANTALLA DE ÉXITO -->
+        <div id="success-container" class="glass-card success-view" style="display: none;">
+            <div class="success-icon">✓</div>
+            <h2>¡REGISTRO COMPLETADO!</h2>
+            <div class="divider"></div>
+            <p>Tu boleto físico ha sido personalizado y activado con éxito en el sistema.</p>
+            <p><strong>Presenta tu boleto de papel en la entrada del estadio.</strong> El staff escaneará tu código para autorizar el ingreso.</p>
+        </div>
+        
+    </div>
+
+    <!-- Librería oficial para activar la cámara del usuario -->
+    <script src="https://unpkg.com/html5-qrcode"></script>
+    <script src="script.js"></script>
+</body>
+</html>
